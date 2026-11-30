@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Build a polygon and inspect its signed edge contributions to the shoelace formula on a coordinate grid.">
+  <title>Polygon Area Dissection Board</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.mjs" type="module"></script>
+</head>
+<body>
+<main class="lab polygon">
+  <header class="intro"><div><h1>Polygon Area Dissection Board</h1><p>Build a polygon and inspect its signed edge contributions to the shoelace formula on a coordinate grid.</p></div><a href="https://github.com/netcodermike/polygon-area-dissection-board">Project source ↗</a></header>
+  <div class="workspace">
+    <section class="panel stage" aria-labelledby="stage-title">
+      <h2 id="stage-title">Coordinate grid</h2>
+      <svg id="plot" class="plot" viewBox="0 0 720 410" role="img" aria-label="X and Y coordinate grid with polygon and signed area triangle"></svg><dl id="stats" class="stats"></dl><p id="status" aria-live="polite"></p>
+    </section>
+    <section class="panel settings" aria-labelledby="settings-title">
+      <h2 id="settings-title">Vertices and edge terms</h2>
+
+        <label>Example<select id="example"><option value="concave">Concave polygon</option><option value="triangle">Triangle</option><option value="bow">Crossing edges</option></select></label>
+        <form id="vertex-form">
+          <div class="fields"><label>X<input id="x" type="number" value="0" min="-8" max="8" step="1" required></label><label>Y<input id="y" type="number" value="0" min="-5" max="5" step="1" required></label></div>
+          <button type="submit">Add vertex</button>
+        </form>
+        <div class="actions"><button id="undo" type="button">Undo</button><button id="reverse" type="button">Reverse order</button><button id="clear" type="button">Clear</button></div>
+        <div class="terms" id="terms" aria-label="Signed edge contributions"></div>
+
+      <details><summary>How it works</summary><p>Each edge contributes half the determinant of its start and end coordinates. Select an edge to see its signed triangle against the origin. For a simple polygon, the absolute value of the sum gives its area. A crossing path can have terms that cancel.</p></details>
+    </section>
+  </div>
+</main>
+</body>
+</html>
