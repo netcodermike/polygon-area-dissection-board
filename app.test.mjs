@@ -2,6 +2,13 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { analyzePolygon } from './app.mjs';
 
+test('moving one vertex changes the area while retaining edge order', () => {
+  const vertices = [[-4, -2], [5, -2], [0, 4]];
+  assert.equal(analyzePolygon(vertices).area, 27);
+  vertices[1] = [4, -2];
+  assert.equal(analyzePolygon(vertices).area, 24);
+});
+
 test('compute signed triangle terms and flip sign on reverse', () => {
   const vertices = [[0, 0], [4, 0], [0, 3]];
   assert.deepEqual(analyzePolygon(vertices), { signed: 6, area: 6, contributions: [0, 6, 0], crossing: false });

@@ -14,4 +14,6 @@ Run `python -m http.server 8000` in this directory and open [localhost:8000](htt
 
 ## Verify
 
+Select an edge term, enter new coordinates, and choose **Move vertex** to change the start of that edge while keeping the polygon's vertex order.
+
 Run `node --test` with Node.js 22 or newer.
